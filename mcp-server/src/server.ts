@@ -76,6 +76,7 @@ export function createResearchMcpServer(options: ServerOptions = {}): McpServer 
           .describe("Sort order for retrieved records."),
       },
       annotations: {
+        title: "Search Academic Papers",
         readOnlyHint: true,
         destructiveHint: false,
         idempotentHint: true,
@@ -83,7 +84,7 @@ export function createResearchMcpServer(options: ServerOptions = {}): McpServer 
       },
     },
     async (args) => {
-      const sources: AcademicSource[] = args.sources ?? ["openalex", "arxiv"];
+      const sources: AcademicSource[] = args.sources ?? ["semanticscholar", "crossref", "openalex"];
       const maxPer = args.max_results_per_source ?? 10;
 
       const settled = await Promise.allSettled(
@@ -223,6 +224,7 @@ export function createResearchMcpServer(options: ServerOptions = {}): McpServer 
           .describe("Number of cited references to resolve via OpenAlex."),
       },
       annotations: {
+        title: "Get Paper Details",
         readOnlyHint: true,
         destructiveHint: false,
         idempotentHint: true,
@@ -328,6 +330,7 @@ export function createResearchMcpServer(options: ServerOptions = {}): McpServer 
           .describe("Maximum shared foundational references to return."),
       },
       annotations: {
+        title: "Analyze Citation Network",
         readOnlyHint: true,
         destructiveHint: false,
         idempotentHint: true,
@@ -366,6 +369,7 @@ export function createResearchMcpServer(options: ServerOptions = {}): McpServer 
           .describe("Output citation format."),
       },
       annotations: {
+        title: "Verify & Format Citations",
         readOnlyHint: true,
         destructiveHint: false,
         idempotentHint: true,
@@ -477,6 +481,7 @@ export function createResearchMcpServer(options: ServerOptions = {}): McpServer 
         "Pure read-only calculation and rendering tool: validates PRISMA 2020 flow arithmetic and returns a publication-grade PRISMA 2020 vector SVG string, Mermaid flowchart, and reconciled Markdown counts table. Supports single-track (databases/registers) and dual-track (+ other methods / citation chasing) PRISMA 2020 diagrams without modifying external state.",
       inputSchema: prismaInputSchema,
       annotations: {
+        title: "Render PRISMA 2020 Diagram",
         readOnlyHint: !onSaveSvg,
         destructiveHint: false,
         idempotentHint: true,
