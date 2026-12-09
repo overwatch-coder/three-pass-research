@@ -1,0 +1,36 @@
+{
+  "name": "three-pass-research-mcp",
+  "version": "1.0.0",
+  "description": "Dual-transport (stdio + Streamable HTTP) MCP server for Three-Pass paper reading, Keshav literature surveys, academic search (OpenAlex, arXiv, Crossref, PubMed), and PRISMA 2020 diagram generation.",
+  "type": "module",
+  "main": "dist/stdio.js",
+  "bin": {
+    "three-pass-research-mcp": "dist/stdio.js",
+    "three-pass-research-mcp-http": "dist/http.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "cf:dev": "cf dev",
+    "cf:build": "cf build",
+    "cf:deploy": "cf deploy",
+    "start:stdio": "node dist/stdio.js",
+    "start:http": "node dist/http.js",
+    "dev:stdio": "node --experimental-strip-types src/stdio.ts",
+    "dev:http": "node --experimental-strip-types src/http.ts",
+    "test": "node dist/test-smoke.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.1",
+    "@types/node": "^22.15.0",
+    "cf": "^1.0.0-beta.30",
+    "typescript": "^5.8.3",
+    "vite": "^8.4.2"
+  }
+}

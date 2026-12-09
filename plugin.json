@@ -1,0 +1,58 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "three-pass-research",
+  "version": "1.0.0",
+  "description": "Structured academic paper reading, Keshav literature surveys, PRISMA 2020 systematic reviews, and cross-domain search strategies.",
+  "author": {
+    "name": "Three-Pass Research",
+    "url": "https://github.com/overwatch-coder"
+  },
+  "homepage": "https://research-mcp.overwatchinc.me",
+  "repository": "https://github.com/overwatch-coder/three-pass-research",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "academic",
+    "three-pass-method",
+    "paper-reading",
+    "literature-survey",
+    "prisma",
+    "systematic-review",
+    "picoc",
+    "citations",
+    "peer-review"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Three-Pass Research",
+        "shortDescription": "Three-pass paper reading",
+        "longDescription": "Read, triage, critique, and survey academic papers using S. Keshav's Three-Pass Method alongside PRISMA 2020 systematic reviews. Run rapid Pass 1 Five Cs triage, Pass 2 visual and evidence audits with margin notes, Pass 3 virtual re-implementation and assumption interrogation, Keshav's three-step literature survey workflow, PRISMA 2020 screening logs and flow diagrams, and cross-domain PICOC/PICO/SPIDER academic search strategies for engineering, computer science, health, and social sciences. Requires paper text, PDFs, or abstracts for deep analysis; never fabricates citations, hit counts, or unverified metrics.",
+        "developerName": "Three-Pass Research",
+        "category": "Productivity",
+        "capabilities": [
+          "Three-pass paper reading (Pass 1, Pass 2, Pass 3)",
+          "Five Cs triage and stop/continue recommendations",
+          "Keshav three-step literature survey workflow",
+          "PRISMA 2020 systematic reviews and flow diagrams",
+          "Cross-domain Engineering PICOC, PICO, and SPIDER search strategy"
+        ],
+        "websiteURL": "https://research-mcp.overwatchinc.me",
+        "supportURL": "https://research-mcp.overwatchinc.me/support",
+        "privacyPolicyURL": "https://research-mcp.overwatchinc.me/privacy",
+        "termsOfServiceURL": "https://research-mcp.overwatchinc.me/terms",
+        "defaultPrompt": [
+          "Run Pass 1 (Five Cs triage) on this paper and tell me whether to read further.",
+          "Set up a PRISMA 2020 systematic review protocol with Engineering PICOC for my topic.",
+          "Guide me through a Keshav three-step literature survey on my research topic."
+        ],
+        "brandColor": "#1D4ED8",
+        "brandColorDark": "#93C5FD",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      }
+    }
+  }
+}

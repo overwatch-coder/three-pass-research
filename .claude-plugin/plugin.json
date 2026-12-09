@@ -1,0 +1,25 @@
+{
+  "name": "three-pass-research",
+  "version": "1.0.0",
+  "description": "Structured academic paper reading (S. Keshav's Three-Pass Method), Keshav literature surveys, PRISMA 2020 systematic reviews with SVG/Mermaid flow diagrams, and cross-domain Engineering PICOC/PICO/SPIDER search backed by OpenAlex, arXiv, Crossref, and PubMed MCP tools.",
+  "author": {
+    "name": "Three-Pass Research",
+    "url": "https://github.com/overwatch-coder"
+  },
+  "homepage": "https://research-mcp.overwatchinc.me",
+  "repository": "https://github.com/overwatch-coder/three-pass-research",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "academic",
+    "three-pass-method",
+    "paper-reading",
+    "literature-survey",
+    "prisma",
+    "systematic-review",
+    "picoc",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

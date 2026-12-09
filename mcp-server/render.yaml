@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: three-pass-research-mcp
+    runtime: node
+    rootDir: mcp-server
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:http
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPENALEX_EMAIL
+        sync: false
+      - key: OPENALEX_API_KEY
+        sync: false
+      - key: CROSSREF_MAILTO
+        sync: false
+      - key: NCBI_API_KEY
+        sync: false
+      - key: SEMANTIC_SCHOLAR_API_KEY
+        sync: false
+      - key: OPENAI_APPS_CHALLENGE
+        sync: false
