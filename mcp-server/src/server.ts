@@ -422,56 +422,62 @@ export function createResearchMcpServer(options: ServerOptions = {}): McpServer 
   // -------------------------------------------------------------------------
   // Tool 5: render_prisma_diagram
   // -------------------------------------------------------------------------
+  const prismaInputSchema = {
+    title: z.string().max(160).optional().describe("Diagram title shown at top of SVG."),
+    databases_records: z.number().int().min(0).describe("Total records identified from databases."),
+    registers_records: z.number().int().min(0).default(0).describe("Records identified from registers."),
+    duplicates_removed: z.number().int().min(0).describe("Duplicate records removed before screening."),
+    automation_ineligible: z.number().int().min(0).default(0).describe("Records marked ineligible by automation tools."),
+    other_pre_screen_removed: z.number().int().min(0).default(0).describe("Records removed for other reasons before screening."),
+    records_excluded_screening: z.number().int().min(0).describe("Records excluded during title/abstract screening (Pass 1)."),
+    reports_not_retrieved: z.number().int().min(0).default(0).describe("Full-text reports sought but not retrieved."),
+    full_text_exclusions: z
+      .array(
+        z.object({
+          reason: z.string().min(1),
+          count: z.number().int().min(0),
+        })
+      )
+      .default([])
+      .describe("Mutually exclusive full-text exclusion reasons and counts (Pass 2)."),
+    other_methods_websites: z.number().int().min(0).default(0).describe("Optional records identified via websites."),
+    other_methods_organizations: z.number().int().min(0).default(0).describe("Optional records identified via organizations."),
+    other_methods_citation_chasing: z.number().int().min(0).default(0).describe("Optional records identified via citation chasing."),
+    other_methods_not_retrieved: z.number().int().min(0).default(0).describe("Other-methods reports not retrieved."),
+    other_methods_exclusions: z
+      .array(
+        z.object({
+          reason: z.string().min(1),
+          count: z.number().int().min(0),
+        })
+      )
+      .default([])
+      .describe("Exclusion reasons for other-methods full-text reports."),
+    expected_included_total: z
+      .number()
+      .int()
+      .min(0)
+      .optional()
+      .describe("Optional expected final included count to cross-check arithmetic."),
+    ...(onSaveSvg
+      ? {
+          save_svg_path: z
+            .string()
+            .optional()
+            .describe("Optional absolute .svg path to write the generated PRISMA diagram locally."),
+        }
+      : {}),
+  };
+
   server.registerTool(
     "render_prisma_diagram",
     {
       title: "Render PRISMA 2020 Flow Diagram (SVG + Mermaid + Counts)",
       description:
-        "Validate PRISMA 2020 flow arithmetic and render a publication-grade PRISMA 2020 vector SVG, Mermaid flowchart, and reconciled Markdown counts table. Supports single-track (databases/registers) and dual-track (+ other methods / citation chasing) PRISMA 2020 diagrams.",
-      inputSchema: {
-        title: z.string().max(160).optional().describe("Diagram title shown at top of SVG."),
-        databases_records: z.number().int().min(0).describe("Total records identified from databases."),
-        registers_records: z.number().int().min(0).default(0).describe("Records identified from registers."),
-        duplicates_removed: z.number().int().min(0).describe("Duplicate records removed before screening."),
-        automation_ineligible: z.number().int().min(0).default(0).describe("Records marked ineligible by automation tools."),
-        other_pre_screen_removed: z.number().int().min(0).default(0).describe("Records removed for other reasons before screening."),
-        records_excluded_screening: z.number().int().min(0).describe("Records excluded during title/abstract screening (Pass 1)."),
-        reports_not_retrieved: z.number().int().min(0).default(0).describe("Full-text reports sought but not retrieved."),
-        full_text_exclusions: z
-          .array(
-            z.object({
-              reason: z.string().min(1),
-              count: z.number().int().min(0),
-            })
-          )
-          .default([])
-          .describe("Mutually exclusive full-text exclusion reasons and counts (Pass 2)."),
-        other_methods_websites: z.number().int().min(0).default(0).describe("Optional records identified via websites."),
-        other_methods_organizations: z.number().int().min(0).default(0).describe("Optional records identified via organizations."),
-        other_methods_citation_chasing: z.number().int().min(0).default(0).describe("Optional records identified via citation chasing."),
-        other_methods_not_retrieved: z.number().int().min(0).default(0).describe("Other-methods reports not retrieved."),
-        other_methods_exclusions: z
-          .array(
-            z.object({
-              reason: z.string().min(1),
-              count: z.number().int().min(0),
-            })
-          )
-          .default([])
-          .describe("Exclusion reasons for other-methods full-text reports."),
-        expected_included_total: z
-          .number()
-          .int()
-          .min(0)
-          .optional()
-          .describe("Optional expected final included count to cross-check arithmetic."),
-        save_svg_path: z
-          .string()
-          .optional()
-          .describe("Local stdio mode only: optional absolute .svg path to save the generated PRISMA diagram."),
-      },
+        "Pure read-only calculation and rendering tool: validates PRISMA 2020 flow arithmetic and returns a publication-grade PRISMA 2020 vector SVG string, Mermaid flowchart, and reconciled Markdown counts table. Supports single-track (databases/registers) and dual-track (+ other methods / citation chasing) PRISMA 2020 diagrams without modifying external state.",
+      inputSchema: prismaInputSchema,
       annotations: {
-        readOnlyHint: true,
+        readOnlyHint: !onSaveSvg,
         destructiveHint: false,
         idempotentHint: true,
         openWorldHint: false,
@@ -485,14 +491,15 @@ export function createResearchMcpServer(options: ServerOptions = {}): McpServer 
 
       let savedTo: string | null = null;
       let saveNote: string | null = null;
-      if (args.save_svg_path) {
-        if (!onSaveSvg) {
-          saveNote =
-            "File saving is disabled in remote HTTP mode; copy the returned SVG text to save locally.";
-        } else if (!args.save_svg_path.endsWith(".svg")) {
+      const saveSvgPath =
+        "save_svg_path" in args && typeof args.save_svg_path === "string"
+          ? args.save_svg_path
+          : undefined;
+      if (saveSvgPath && onSaveSvg) {
+        if (!saveSvgPath.endsWith(".svg")) {
           saveNote = "save_svg_path must end with .svg; skipped writing file.";
         } else {
-          savedTo = await onSaveSvg(args.save_svg_path, svg);
+          savedTo = await onSaveSvg(saveSvgPath, svg);
         }
       }
 
@@ -507,8 +514,7 @@ export function createResearchMcpServer(options: ServerOptions = {}): McpServer 
                 reconciled_counts: counts,
                 counts_markdown_table: countsMarkdown,
                 mermaid_diagram: mermaid,
-                saved_svg_path: savedTo,
-                save_note: saveNote,
+                ...(onSaveSvg ? { saved_svg_path: savedTo, save_note: saveNote } : {}),
                 svg,
               },
               null,
