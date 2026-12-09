@@ -1,9 +1,8 @@
 {
   "mcpServers": {
     "three-pass-research": {
-      "type": "stdio",
-      "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp-server/dist/stdio.js"]
+      "type": "http",
+      "url": "https://research-mcp.overwatchinc.me/mcp"
     }
   }
 }
