@@ -18,6 +18,8 @@ Consult [references/keshav-three-pass-guide.md](./references/keshav-three-pass-g
 
 ## Input Check & MCP Tools
 
+**Tool priority:** Always prefer our `three-pass-research` MCP tools first; use built-in web search or web fetch as a fallback only if an MCP source is rate-limited, unavailable, or cannot retrieve a specific full-text page.
+
 When the `three-pass-research` MCP tools are connected:
 - If the user provides a **DOI, arXiv ID/URL, OpenAlex ID, PMID, or paper title**, call `get_paper_details(identifier, mode="pass1")` for Pass 1 (retrieves verified metadata, abstract, arXiv HTML section headings, introduction, conclusion, and reference sample) or `mode="full"` for Pass 2/3.
 - Call `verify_and_format_citations` whenever the user wants verified BibTeX, APA, IEEE, ACM, or Chicago citations for the paper or its references.

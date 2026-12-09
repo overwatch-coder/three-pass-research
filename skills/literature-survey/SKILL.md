@@ -17,6 +17,8 @@ Consult [references/keshav-literature-survey.md](./references/keshav-literature-
 
 ## Input Check & MCP Tools
 
+**Tool priority:** Always prefer our `three-pass-research` MCP tools first; use built-in web search or web fetch as a fallback only if an MCP source is rate-limited, unavailable, or when checking conference proceedings/author websites directly.
+
 When the `three-pass-research` MCP tools are connected, use them to ground every step in verified live data:
 - **Step 1 (Seed Discovery & Survey Shortcut):** Call `search_academic_papers` (with `sort="relevance"` and a survey-targeted query) to pull 3–5 verified recent seed papers and check immediately for a recent survey paper. Call `get_paper_details(..., mode="pass1")` on promising seeds.
 - **Step 2 (Shared Citations, Key Authors & Top Venues):** Call `analyze_citation_network(seed_papers=[...])` with the DOIs/arXiv IDs/OpenAlex IDs of the 3–5 seed papers to compute shared citations, repeated key researchers, top venues, top forward citations, and candidate surveys automatically.

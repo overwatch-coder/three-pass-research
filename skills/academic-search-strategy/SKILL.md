@@ -19,6 +19,8 @@ Consult [references/databases-and-search-syntax.md](./references/databases-and-s
 
 ## Workflow
 
+**Tool priority:** Always prefer our `three-pass-research` MCP tools first (`search_academic_papers`, `verify_and_format_citations`) when running live searches or verifying citations; use built-in web search or web fetch as a fallback only if an MCP source is rate-limited, unavailable, or lacks coverage for a niche venue.
+
 When the `three-pass-research` MCP tools are connected and the user wants to **run** the queries (not just draft them), call `search_academic_papers` against `openalex`, `arxiv`, `crossref`, `pubmed`, and/or `semanticscholar` to return real hit counts and verified candidate papers, and call `verify_and_format_citations` for BibTeX/APA/IEEE/ACM/Chicago formatting.
 
 ### Step 1: Clarify Research Scope

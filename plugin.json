@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "three-pass-research",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Structured academic paper reading, Keshav literature surveys, PRISMA 2020 systematic reviews, and cross-domain search strategies.",
   "author": {
     "name": "Three-Pass Research",

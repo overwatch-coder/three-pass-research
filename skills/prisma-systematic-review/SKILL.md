@@ -22,6 +22,8 @@ Consult [references/prisma-2020-checklist.md](./references/prisma-2020-checklist
 
 ## Input Check & MCP Tools
 
+**Tool priority:** Always prefer our `three-pass-research` MCP tools first for reproducible database hit counts, paper lookup, citation chasing, and PRISMA diagram rendering; use built-in web search or web fetch as a fallback only if an MCP source is rate-limited, unavailable, or when checking supplementary websites/registers.
+
 When the `three-pass-research` MCP tools are connected:
 - **Stage 1 (Identification):** Call `search_academic_papers` across the target databases (`openalex`, `arxiv`, `crossref`, `pubmed`, `semanticscholar`) to capture real, reproducible PRISMA search logs (`executed_query`, `date_run`, exact `total_hits`, and deduplication counts).
 - **Stage 2–3 (Screening & Eligibility):** Use `get_paper_details` for arXiv/DOI lookup and `analyze_citation_network` for the "Other methods — citation searching" branch.
