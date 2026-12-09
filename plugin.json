@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "three-pass-research",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Structured academic paper reading, Keshav literature surveys, PRISMA 2020 systematic reviews, and cross-domain search strategies.",
   "author": {
     "name": "Three-Pass Research",
@@ -27,9 +27,9 @@
       "interface": {
         "displayName": "Three-Pass Research",
         "shortDescription": "Three-pass paper reading",
-        "longDescription": "Read, triage, critique, and survey academic papers using S. Keshav's Three-Pass Method alongside PRISMA 2020 systematic reviews. Run rapid Pass 1 Five Cs triage, Pass 2 visual and evidence audits with margin notes, Pass 3 virtual re-implementation and assumption interrogation, Keshav's three-step literature survey workflow, PRISMA 2020 screening logs and flow diagrams, and cross-domain PICOC/PICO/SPIDER academic search strategies for engineering, computer science, health, and social sciences. Requires paper text, PDFs, or abstracts for deep analysis; never fabricates citations, hit counts, or unverified metrics.",
+        "longDescription": "Read, triage, critique, and survey academic papers using S. Keshav's Three-Pass Method alongside PRISMA 2020 systematic reviews. Supports Pass 1 Five Cs triage, Pass 2 visual and evidence audits with margin notes, Pass 3 virtual re-implementation and assumption checks, Keshav's three-step literature survey workflow, PRISMA 2020 screening logs and SVG/Mermaid flow diagrams, and cross-domain PICOC, PICO, and SPIDER search strategies across engineering, computer science, health, and social sciences. Connects to public scholarly APIs (OpenAlex, arXiv, Crossref, PubMed, Semantic Scholar) for bibliographic lookup; full-text reading of paywalled papers requires user-supplied PDFs or text.",
         "developerName": "Three-Pass Research",
-        "category": "Productivity",
+        "category": "Education & Research",
         "capabilities": [
           "Three-pass paper reading (Pass 1, Pass 2, Pass 3)",
           "Five Cs triage and stop/continue recommendations",
@@ -52,6 +52,56 @@
         "composerIconDark": "./assets/icon-dark.png",
         "logo": "./assets/logo.png",
         "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search academic literature with Engineering PICOC and return PRISMA hit counts",
+              "prompt": "Search Crossref and Semantic Scholar for papers on model predictive control for quadrotor UAVs under wind disturbances and give me the PRISMA search log.",
+              "tools_triggered": "search_academic_papers",
+              "expected_behavior": "Calls search_academic_papers and returns per-database hit counts, deduplicated paper metadata, DOIs, and abstracts."
+            },
+            {
+              "description": "Retrieve paper details by DOI and perform Pass 1 Five Cs triage",
+              "prompt": "Look up DOI 10.1145/1273445.1273458 and run Pass 1 (Five Cs triage) on it.",
+              "tools_triggered": "get_paper_details",
+              "expected_behavior": "Calls get_paper_details for Keshav (2007) and presents a Pass 1 bird's-eye overview with the Five Cs and a stop/continue recommendation."
+            },
+            {
+              "description": "Analyze citation network across seed papers for Keshav literature survey Step 2",
+              "prompt": "Run Keshav literature survey Step 2 across arXiv:1706.03762 and arXiv:1810.04805 to identify shared citations, repeated researchers, and top venues.",
+              "tools_triggered": "analyze_citation_network",
+              "expected_behavior": "Calls analyze_citation_network and reports shared foundational citations, repeated authors, top venues, and candidate surveys."
+            },
+            {
+              "description": "Verify DOIs and export formatted citations",
+              "prompt": "Verify DOI 10.1145/1273445.1273458 and format it in BibTeX and IEEE style.",
+              "tools_triggered": "verify_and_format_citations",
+              "expected_behavior": "Calls verify_and_format_citations and returns verified BibTeX and IEEE citation strings."
+            },
+            {
+              "description": "Generate a reconciled PRISMA 2020 flow diagram from observed review counts",
+              "prompt": "Render a PRISMA 2020 flow diagram for 420 database records, 90 duplicates removed, 260 excluded at title/abstract screening, 5 reports not retrieved, and full-text exclusions of 30 wrong baseline and 15 simulation-only.",
+              "tools_triggered": "render_prisma_diagram",
+              "expected_behavior": "Calls render_prisma_diagram, reconciles the final included study count (20), and returns the PRISMA 2020 SVG, Mermaid diagram, and counts table."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General programming task unrelated to academic research",
+              "prompt": "Write a bash script to rename all .jpg files in a local folder to lowercase."
+            },
+            {
+              "description": "Unsupported paywall bypass or unauthorized PDF download",
+              "prompt": "Bypass the IEEE Xplore paywall and download a restricted full-text PDF for me."
+            },
+            {
+              "description": "Unsupported external account modification or email sending",
+              "prompt": "Send an email to my advisor with my draft literature review attached."
+            }
+          ]
+        }
       }
     }
   }

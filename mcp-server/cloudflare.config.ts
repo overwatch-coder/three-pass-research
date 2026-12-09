@@ -14,7 +14,7 @@ export default defineConfig({
       SEMANTIC_SCHOLAR_API_KEY: bindings.secret(),
       NCBI_API_KEY: bindings.secret(),
       OPENALEX_API_KEY: bindings.text(""),
-      OPENAI_APPS_CHALLENGE: bindings.text(""),
+      OPENAI_APPS_CHALLENGE: bindings.text("_3XlEFxvUBTr20pRBNPZdFYUatciQphLfu-KAHCEW5s"),
     },
   },
 });
