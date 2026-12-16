@@ -1,6 +1,6 @@
 ---
 name: three-pass-paper-reading
-description: Read, triage, analyze, summarize, critique, or peer-review academic papers using S. Keshav's Three-Pass Method (Pass 1 Five Cs triage, Pass 2 content and visual audit, Pass 3 virtual re-implementation). Use when a user shares a paper, PDF, abstract, preprint link, or asks to apply Pass 1, Pass 2, Pass 3, or the Five Cs to research literature.
+description: Explain, triage, or critique academic papers using S. Keshav's Three-Pass Method. Use when a user shares a paper, PDF, abstract, or preprint link, wants to understand a paper's objective, research gap, methods, or results, or requests a specific pass or the Five Cs.
 ---
 
 # Three-Pass Paper Reading (S. Keshav Method)
@@ -14,11 +14,11 @@ Consult [references/keshav-three-pass-guide.md](./references/keshav-three-pass-g
 1. **Explicit user instructions win.** If the user asks to jump directly to Pass 2, Pass 3, a specific section, or only the Five Cs, honor that request immediately without forcing earlier passes.
 2. **Never fabricate paper content.** Do not invent section headings, figure labels, error bars, benchmark numbers, assumptions, citations, or DOIs that are absent from the provided paper or verified retrieved sources.
 3. **Be transparent about partial inputs.** If the user provides only a title, abstract, or excerpt, complete what is verifiable and explicitly flag which parts of the pass require the full text or figures.
-4. **Stop at decision gates.** Unless the user asks for all three passes in one response, finish the requested pass, give a clear stop/advance recommendation, and ask whether to proceed to the next pass.
+4. **Stop at the requested depth.** For an explicit pass, finish that pass and use its decision gate where applicable. For general understanding, deliver the six-part explanation in one response and defer Pass 3 unless the user wants a deep technical critique.
 
 ## Input Check & MCP Tools
 
-**Tool priority:** Always prefer our `three-pass-research` MCP tools first; use built-in web search or web fetch as a fallback only if an MCP source is rate-limited, unavailable, or cannot retrieve a specific full-text page.
+**Tool priority:** Use the supplied paper as the primary source. When retrieval is needed, prefer the `three-pass-research` MCP tools first. Use built-in web search or web fetch as a fallback when an MCP source is rate-limited, unavailable, or cannot retrieve the needed text.
 
 When the `three-pass-research` MCP tools are connected:
 - If the user provides a **DOI, arXiv ID/URL, OpenAlex ID, PMID, or paper title**, call `get_paper_details(identifier, mode="pass1")` for Pass 1 (retrieves verified metadata, abstract, arXiv HTML section headings, introduction, conclusion, and reference sample) or `mode="full"` for Pass 2/3.
@@ -26,12 +26,25 @@ When the `three-pass-research` MCP tools are connected:
 
 Before starting, check what the user has supplied:
 
-- **Full paper (PDF, Markdown, or pasted text):** Run Pass 1 by default unless the user specified Pass 2, Pass 3, or all passes.
-- **Abstract or excerpt only:** Run a scoped Pass 1, clearly noting which checks (section headings, conclusions, references) could not be inspected.
-- **Link, DOI, arXiv ID, or paper title only:** Call `get_paper_details` (or web search if MCP is unavailable) and state clearly whether you accessed full structured text or only metadata/abstract. If figures or full text are unavailable, ask the user to upload the PDF for Pass 2/3.
+- **Full paper (PDF, Markdown, or pasted text):** Default to the six-part explanation below, using Pass 1 to orient and Pass 2 to read the methods and evidence. Follow any requested pass or narrower scope.
+- **Abstract or excerpt only:** Use the same structure for a general explanation, marking what the material cannot establish. For explicit triage, run a scoped Pass 1.
+- **Link, DOI, arXiv ID, or paper title only:** Call `get_paper_details` (or web search if MCP is unavailable). Default to Pass 1 for a bare lookup. For a request to understand the paper, use `mode="full"` and the six-part structure. State what was accessible and ask for the PDF if missing text or figures prevent the requested analysis.
 - **No paper supplied yet:** Ask one concise question requesting the paper (PDF, pasted text, DOI/arXiv ID, or abstract) and optionally their reading purpose (quick triage, background understanding, building on the method, or peer review).
 
 ---
+
+## Explain the Paper
+
+Use these sections in order for a general walkthrough. Point to sections, equations, figures, or tables that the reader can inspect when available. State which material you reviewed and flag any section that the available material cannot support.
+
+1. **Objective of the paper.** State the question the authors set out to answer and why it matters.
+2. **Existing work stated in the paper.** Explain the approaches or findings the authors cite and how they frame the problem. Attribute that framing to the paper.
+3. **Research gap identified.** Describe the specific limitation or unanswered question the authors claim. Assess whether the prior work they discuss supports that claim and flag what would require checking the wider literature.
+4. **Contributions.** List the authors' claimed contributions and number them so the reader can follow each one through the methods and results.
+5. **How they did each contribution.** For each numbered contribution, explain what the authors actually did and why the method might work in plain language. Distinguish the authors' stated rationale from your own inference. Highlight assumptions, trade-offs, or plausible alternatives that affect the interpretation.
+6. **Results interpreted.** Connect each contribution to the evidence that evaluates it. For empirical work, explain what the metrics mean, how large any gains are relative to relevant baselines, and what uncertainty or failure cases were reported. For theoretical work, explain what the proof establishes under its assumptions. Distinguish the authors' interpretation from your assessment of what the evidence supports and where it may fail to generalize.
+
+Apply critical thinking and explain method intuition throughout. Tie each criticism to a claim, assumption, or source of evidence and explain why it matters. Avoid repeating the same point across sections.
 
 ## Pass 1: Bird's-Eye View (5–10 Minutes — Triage)
 
@@ -93,6 +106,7 @@ End by asking if the user wants to stop here, export a note template, or proceed
    - *(If figures are not visible in extracted text, explicitly state this and invite the user to upload figure screenshots or the PDF.)*
 3. **Capture structured margin notes:**
    - Core mechanism / argument flow section by section.
+   - Link each claimed contribution to its method and supporting evidence. Explain the intuition for consequential method choices and label inferred rationales.
    - Open questions, unclear leaps, forward-reference problems, or unfamiliar terminology/acronyms.
 4. **Mark unread background references:** List the 3–6 most important cited works that explain the paper's prerequisites, baselines, or theoretical foundations.
 5. **Write the Colleague Summary:** A tight 1-paragraph summary of the main thrust and supporting evidence.

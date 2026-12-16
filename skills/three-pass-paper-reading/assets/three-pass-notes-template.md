@@ -34,8 +34,16 @@
 
 ## Pass 2: Content & Evidence (Up to 1 hr)
 
-### One-Paragraph Summary (Explain to a Colleague)
-> 
+### Paper Explanation
+
+Record the section, figure, or table behind each point when available. Mark gaps in the material you reviewed.
+
+1. **Objective of the paper** — What question are the authors answering, and why does it matter?
+2. **Existing work stated in the paper** — Which prior approaches or findings do the authors build on?
+3. **Research gap identified** — Which limitation do the authors claim, and how well do they establish it?
+4. **Contributions** — Number each claimed contribution.
+5. **How they did each contribution** — Match each number to the method, its intuition, and its assumptions. Mark whether the authors stated the rationale or you inferred it.
+6. **Results interpreted** — Match findings to contributions and record what the evidence supports, where it is uncertain, and where it may fail to generalize.
 
 ### Figures, Graphs & Tables Audit
 | Figure / Table | Takeaway | Axes / Units / Error Bars / Baselines OK? | Notes / Red Flags |

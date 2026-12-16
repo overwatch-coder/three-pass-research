@@ -1,6 +1,6 @@
 {
   "name": "three-pass-research",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Structured academic paper reading (S. Keshav's Three-Pass Method), Keshav literature surveys, PRISMA 2020 systematic reviews with SVG/Mermaid flow diagrams, and cross-domain Engineering PICOC/PICO/SPIDER search backed by OpenAlex, arXiv, Crossref, PubMed, and Semantic Scholar MCP tools.",
   "icon": "./assets/logo.png",
   "author": {
