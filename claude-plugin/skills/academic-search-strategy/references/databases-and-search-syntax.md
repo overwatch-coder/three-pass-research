@@ -81,7 +81,7 @@ Use **PICOC** across Software Engineering, AI/ML, Systems, Robotics/Controls, El
 
 ### APA 7th Edition
 ```text
-Author, A. A., & Author, B. B. (Year). Title of article in sentence case. Journal Name, Volume(Issue), pages. https://doi.org/xxxxx
+Author, A. A., & Author, B. B. (Year). Title of article in sentence case. Journal Name, Volume(Issue), pages. [DOI URL]
 ```
 
 ### IEEE
@@ -91,12 +91,12 @@ Author, A. A., & Author, B. B. (Year). Title of article in sentence case. Journa
 
 ### ACM
 ```text
-First Author and Second Author. Year. Title of Paper. In Proceedings of Venue (ACRONYM 'YY), pages. https://doi.org/xxxxx
+First Author and Second Author. Year. Title of Paper. In Proceedings of Venue (ACRONYM 'YY), pages. [DOI URL]
 ```
 
 ### Chicago (Notes & Bibliography)
 ```text
-Author Last, First. "Title of Article." Journal Name Volume, no. Issue (Year): pages. https://doi.org/xxxxx.
+Author Last, First. "Title of Article." Journal Name Volume, no. Issue (Year): pages. [DOI URL].
 ```
 
 ### BibTeX
