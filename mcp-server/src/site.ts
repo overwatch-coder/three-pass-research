@@ -93,7 +93,7 @@ export function renderPage(title: string, body: string): string {
         <a href="/#method">Three passes</a>
         <a href="/#walkthrough">Worked example</a>
         <a href="/docs">Docs</a>
-        <a class="source" href="${github}"><img src="/icons/github.svg" width="19" height="19" alt="">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="source" href="${github}" target="_blank" rel="noopener"><img src="/icons/github.svg" width="19" height="19" alt="">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -102,7 +102,7 @@ export function renderPage(title: string, body: string): string {
     ${brand}
     <nav aria-label="Footer">
       <a href="/docs">Docs</a><a href="/support">Support</a><a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a><a href="/health">Server health</a><a href="${github}">GitHub</a>
+      <a href="/terms">Terms</a><a href="/health">Server health</a><a href="${github}" target="_blank" rel="noopener">GitHub</a>
     </nav>
     <small>Product names and logos are trademarks of their respective owners.</small>
   </div></footer>
@@ -118,7 +118,7 @@ export const setup = `
   <p>Attach a PDF or paste the paper into your chat. If you share only an abstract, the plugin flags which details need the full text.</p>
   <blockquote>${examplePrompt}</blockquote>
   <p>For a general explanation, the plugin uses Pass 1 to orient you and Pass 2 to explain the objective, prior work, research gap, contributions, methods and results. Pass 3 revisits those six parts to test assumptions and identify what a replication would require. <a href="/#walkthrough">Read the worked example</a>.</p>
-  <p>For developer setup, see the <a href="${github}#readme">installation guide</a>. The MCP endpoint below provides the five tools. The plugin supplies the reading instructions.</p>`;
+  <p>For developer setup, see the <a href="${github}#readme" target="_blank" rel="noopener">installation guide</a>. The MCP endpoint below provides the five tools. The plugin supplies the reading instructions.</p>`;
 
 // Development-set BLEU scores from Vaswani et al., Table 3 (base and group A).
 const scores = [[1, 24.9], [4, 25.5], [8, 25.8], [16, 25.8], [32, 25.4]];

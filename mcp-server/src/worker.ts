@@ -150,7 +150,7 @@ export default {
           <tr><th>Authentication</th><td>None required (public read-only scholarly lookup)</td></tr>
           <tr><th>Capabilities</th><td>Read-only, idempotent tools — zero user data storage, zero mutations</td></tr>
           <tr><th>Health Check</th><td><a href="/health"><code>GET /health</code></a></td></tr>
-          <tr><th>Source Code</th><td><a href="https://github.com/overwatch-coder/three-pass-research">github.com/overwatch-coder/three-pass-research</a> (MIT License)</td></tr>
+          <tr><th>Source Code</th><td><a href="https://github.com/overwatch-coder/three-pass-research" target="_blank" rel="noopener">github.com/overwatch-coder/three-pass-research</a> (MIT License)</td></tr>
         </table>
 
         <h2>2. MCP tool reference</h2>

@@ -2,6 +2,7 @@
   "name": "three-pass-research-mcp",
   "version": "1.0.0",
   "description": "Dual-transport (stdio + Streamable HTTP) MCP server for Three-Pass paper reading, Keshav literature surveys, academic search (OpenAlex, arXiv, Crossref, PubMed), and PRISMA 2020 diagram generation.",
+  "license": "MIT",
   "type": "module",
   "main": "dist/stdio.js",
   "bin": {

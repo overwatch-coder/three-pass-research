@@ -96,8 +96,9 @@ python3 scripts/validate_and_pack.py
 3. Restart ChatGPT Desktop and install **Three-Pass Research** from your local marketplace.
 
 ### 2. Claude Code / Claude Desktop (Local Plugin)
-This repo includes `.claude-plugin/plugin.json` and `.mcp.json` pointing to `mcp-server/dist/stdio.js`:
-- **Claude Code:** Point Claude Code at your cloned `three-pass-research` directory as a local plugin (or register the `stdio` server in Claude Desktop config pointing to `node /path/to/three-pass-research/mcp-server/dist/stdio.js`).
+This repo includes `.claude-plugin/plugin.json`, and its `.mcp.json` connects to the hosted server at `https://research-mcp.overwatchinc.me/mcp`:
+- **Claude Code:** Point Claude Code at your cloned `three-pass-research` directory as a local plugin.
+- **Your own local server:** Build `mcp-server/`, then register `node /path/to/three-pass-research/mcp-server/dist/stdio.js` as a `stdio` server in Claude Code or Claude Desktop.
 
 ---
 
@@ -135,6 +136,21 @@ Add `https://research-mcp.overwatchinc.me/mcp` as a Custom Connector / Remote MC
 
 ---
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. [Open an issue](https://github.com/overwatch-coder/three-pass-research/issues) to report a problem or discuss a larger change before you build it. [CONTRIBUTING.md](./CONTRIBUTING.md) covers setup, checks and how to submit a pull request.
+
+By submitting a contribution, you agree to license it under this project's [MIT License](./LICENSE). You keep the copyright to your work, and there is no separate agreement to sign.
+
+---
+
 ## License
 
-Released under the [MIT License](./LICENSE). Based on S. Keshav's *How to Read a Paper* (ACM SIGCOMM CCR, Vol. 37, No. 3, July 2007) and the PRISMA 2020 Statement (Page et al., BMJ 2021;372:n71).
+The code, skills and documentation in this repository are released under the [MIT License](./LICENSE). You can use, change and redistribute them, including commercially, as long as you keep the copyright and license notice. The software comes with no warranty.
+
+Some bundled website files have their own terms:
+
+- **Fonts** in `mcp-server/public/fonts/` (Caveat, DM Sans, Newsreader) use the SIL Open Font License 1.1. Each license sits next to its font.
+- **Brand icons** in `mcp-server/public/icons/` are CC0-1.0 artwork from [gilbarbara/logos](https://github.com/gilbarbara/logos). The Claude, GitHub and OpenAI names and logos remain trademarks of their owners.
+
+The methods are based on S. Keshav's *How to Read a Paper* (ACM SIGCOMM CCR, Vol. 37, No. 3, July 2007) and the PRISMA 2020 Statement (Page et al., BMJ 2021;372:n71).
