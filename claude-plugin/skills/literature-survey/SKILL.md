@@ -71,3 +71,7 @@ Output a clean **Field Map** showing:
 - During **Steps 1–2**, keep outputs compact and action-oriented: Seed Paper Pass-1 Table, Survey Short-Circuit Check, Shared Citations & Key Authors, and Top Venues to Scan Next.
 - During **Step 3 (Synthesis)**, structure the report using [assets/literature-survey-template.md](./assets/literature-survey-template.md).
 - Always conclude with the next concrete action in Keshav's loop (e.g., *"Share the PDFs or reference lists of 3–5 seed papers and I'll extract the shared citations, key authors, and top venues"*).
+
+```text
+Deliberate CI test
+```
