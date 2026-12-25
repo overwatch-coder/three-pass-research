@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyzeCitationNetwork, deduplicatePapers, formatCitation } from "./citations.js";
@@ -14,7 +14,8 @@ import { resolvePaperByIdentifier, searchArxiv, searchOpenAlex } from "./sources
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-async function run(): Promise<void> {
+// Calls public scholarly APIs, so rate limits can cause temporary failures.
+async function runLive(): Promise<void> {
   console.log("1. Testing live OpenAlex + arXiv search...");
   const [oa, arx] = await Promise.all([
     searchOpenAlex({ query: "model predictive control quadrotor wind", max_results: 3 }),
@@ -49,6 +50,10 @@ async function run(): Promise<void> {
     `   OK: shared_citations=${net.shared_citations.length}, repeated_authors=${net.repeated_authors.length}, top_venues=${net.top_venues.length}`
   );
 
+}
+
+// Needs no internet access. CI runs this part on every pull request.
+async function runOffline(): Promise<void> {
   console.log("4. Testing PRISMA 2020 arithmetic + dual-track SVG & Mermaid rendering...");
   const prismaInput = {
     title: "PRISMA 2020 Flow Diagram — Engineering MPC for UAVs",
@@ -79,6 +84,7 @@ async function run(): Promise<void> {
   assert.ok(md.includes("**Total studies included in review**"));
 
   const sampleSvgPath = path.resolve(__dirname, "../../dist/sample-prisma-2020.svg");
+  await mkdir(path.dirname(sampleSvgPath), { recursive: true });
   await writeFile(sampleSvgPath, svg, "utf-8");
   console.log(`   OK: Reconciled total=${counts.total_studies_included}, wrote sample SVG to ${sampleSvgPath}`);
 
@@ -143,8 +149,14 @@ async function run(): Promise<void> {
   } finally {
     child.kill("SIGTERM");
   }
+}
 
-  console.log("ALL SMOKE TESTS PASSED!");
+async function run(): Promise<void> {
+  const mode = process.argv[2] ?? "all";
+  assert.ok(["all", "live", "offline"].includes(mode), `Unknown test mode: ${mode}`);
+  if (mode !== "offline") await runLive();
+  if (mode !== "live") await runOffline();
+  console.log(mode === "all" ? "ALL SMOKE TESTS PASSED!" : `${mode.toUpperCase()} SMOKE TESTS PASSED!`);
 }
 
 run().catch((err) => {

@@ -4,6 +4,9 @@ Thanks for helping improve the plugin. You can report bugs, suggest features, im
 
 ## Before you start
 
+Please follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
+
+- **Security problems:** Report them privately by following the [security policy](./SECURITY.md).
 - **Bugs:** [Open an issue](https://github.com/overwatch-coder/three-pass-research/issues) with the steps to reproduce it, what you expected, what happened, and whether you used ChatGPT, Claude or Codex.
 - **Larger changes:** Open an issue first so we can agree on the approach. You can send small fixes straight away as a pull request.
 - **Private information:** Leave API keys, personal data and unpublished papers out of issues and pull requests.
@@ -47,10 +50,10 @@ From `mcp-server/`, run:
 
 ```bash
 npm run build
-npm test
+npm run test:offline
 ```
 
-The tests call live scholarly APIs, so a rate limit can cause a temporary failure. Wait a little and run them again.
+If you changed how the server searches or looks up papers, also run `npm run test:live`. It calls live scholarly APIs, so a rate limit can cause a temporary failure. Wait a little and run it again. `npm test` runs both sets.
 
 Then validate the plugin from the repository root:
 
@@ -58,9 +61,11 @@ Then validate the plugin from the repository root:
 python3 scripts/validate_and_pack.py
 ```
 
-For website changes, check the page at phone and desktop widths.
+For website changes, run `npm run cf:build` in `mcp-server/` and check the page at phone and desktop widths.
 
 ## Open a pull request
+
+GitHub runs the build, offline tests, plugin validation and website build on every pull request. If you're new to the project, a maintainer may need to approve the first run.
 
 Keep each pull request to one change. Explain what changed and why, list the checks you ran, and link any related issue. Include screenshots for website changes. The maintainer handles version numbers, releases and marketplace submissions.
 

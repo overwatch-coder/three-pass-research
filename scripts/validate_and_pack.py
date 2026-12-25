@@ -16,6 +16,7 @@ MCP_PATH = ROOT / "mcp.json"
 CLAUDE_MANIFEST_PATH = ROOT / ".claude-plugin" / "plugin.json"
 CLAUDE_MCP_PATH = ROOT / ".mcp.json"
 SKILLS_DIR = ROOT / "skills"
+CLAUDE_SKILLS_DIR = ROOT / "claude-plugin" / "skills"
 MCP_SERVER_DIST = ROOT / "mcp-server" / "dist"
 DIST_DIR = ROOT / "dist"
 
@@ -35,6 +36,8 @@ ALLOWED_AUTHOR_KEYS = {"name", "email", "url"}
 NAME_RE = re.compile(r"^(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$")
 HEX_COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 MD_LINK_RE = re.compile(r"\]\((\./[^)]+)\)")
+# Claude's directory check blocks updates to skill text that contains these.
+CLAUDE_BLOCKED_RE = re.compile(r"^\s*(?:```|~~~)|https?://|\bwww\.", re.MULTILINE)
 
 
 def fail(errors: list[str]) -> None:
@@ -202,6 +205,24 @@ def validate() -> dict:
                 target = (sdir / link).resolve()
                 if not target.is_file():
                     errors.append(f"{skill_md.relative_to(ROOT)}: broken relative link {link}")
+
+    # Claude directory package checks
+    def skill_files(base: Path) -> set[str]:
+        return {
+            p.relative_to(base).as_posix()
+            for p in base.rglob("*")
+            if p.is_file() and p.name != ".DS_Store"
+        }
+
+    for rel in sorted(skill_files(SKILLS_DIR) ^ skill_files(CLAUDE_SKILLS_DIR)):
+        errors.append(f"{rel} must exist in both skills/ and claude-plugin/skills/")
+    for path in sorted(CLAUDE_SKILLS_DIR.rglob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        for match in CLAUDE_BLOCKED_RE.finditer(text):
+            line = text.count("\n", 0, match.end()) + 1
+            errors.append(
+                f"{path.relative_to(ROOT)}:{line}: use prose or a table instead of a code block or web address"
+            )
 
     if errors:
         fail(errors)

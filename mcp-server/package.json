@@ -18,7 +18,9 @@
     "start:http": "node dist/http.js",
     "dev:stdio": "node --experimental-strip-types src/stdio.ts",
     "dev:http": "node --experimental-strip-types src/http.ts",
-    "test": "node dist/test-smoke.js"
+    "test": "node dist/test-smoke.js",
+    "test:offline": "node dist/test-smoke.js offline",
+    "test:live": "node dist/test-smoke.js live"
   },
   "engines": {
     "node": ">=20.0.0"

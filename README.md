@@ -1,5 +1,7 @@
 # Three-Pass Research
 
+[![CI](https://github.com/overwatch-coder/three-pass-research/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/overwatch-coder/three-pass-research/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
 A research plugin for ChatGPT, Claude and Codex. [Open in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1948ab2028819190db9c5405c3e7c8) · [Get it for Claude](https://research-mcp.overwatchinc.me/docs#claude) · [See a worked example](https://research-mcp.overwatchinc.me/#walkthrough) · [Documentation](https://research-mcp.overwatchinc.me/docs)
 
 Read a paper using **S. Keshav’s Three-Pass Method**. Start with a quick decision about relevance, then go as deep as your goal requires. You can stop after any pass.
@@ -138,7 +140,9 @@ Add `https://research-mcp.overwatchinc.me/mcp` as a Custom Connector / Remote MC
 
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome. [Open an issue](https://github.com/overwatch-coder/three-pass-research/issues) to report a problem or discuss a larger change before you build it. [CONTRIBUTING.md](./CONTRIBUTING.md) covers setup, checks and how to submit a pull request.
+Bug reports, ideas and pull requests are welcome. [Open an issue](https://github.com/overwatch-coder/three-pass-research/issues) to report a problem or discuss a larger change before you build it. [CONTRIBUTING.md](./CONTRIBUTING.md) covers setup, checks and how to submit a pull request. Everyone taking part is expected to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
+
+Found a security problem? Report it privately by following the [security policy](./SECURITY.md).
 
 By submitting a contribution, you agree to license it under this project's [MIT License](./LICENSE). You keep the copyright to your work, and there is no separate agreement to sign.
 
