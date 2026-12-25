@@ -56,19 +56,17 @@
 | Included (Pass 3) | **Total studies included in review** | `0` |
 
 ### Mermaid Flow Diagram
-```mermaid
-flowchart TD
-    A["Identification: Databases & Registers (n = TBD)"] --> B["Removed before screening: Duplicates (n = TBD), Other (n = TBD)"]
-    A --> C["Screening (Pass 1): Records screened (n = TBD)"]
-    C --> D["Records excluded (n = TBD)"]
-    C --> E["Reports sought for retrieval (n = TBD)"]
-    E --> F["Reports not retrieved (n = TBD)"]
-    E --> G["Eligibility (Pass 2): Full-text reports assessed (n = TBD)"]
-    G --> H["Full-text excluded (n = TBD): Reason 1 (n=TBD), Reason 2 (n=TBD)"]
-    O["Other methods: Citation chasing / Websites (n = TBD)"] --> G2["Other reports assessed (n = TBD)"]
-    G --> I["Included (Pass 3): Total studies included (n = TBD)"]
-    G2 --> I
-```
+
+Use the reconciled counts above to produce a top-to-bottom Mermaid diagram. Keep unknown counts marked TBD. When available, use the diagram tool to check the arithmetic and return the diagram.
+
+| Stage | Main path | Side branch |
+| --- | --- | --- |
+| Identification | Database and register records | Duplicates and other removals before screening |
+| Pass 1 | Records screened | Records excluded |
+| Retrieval | Reports sought | Reports not retrieved |
+| Pass 2 | Full-text reports assessed | Full-text exclusions by reason |
+| Other methods | Citation and website reports assessed separately | Reports not retrieved or excluded, with reasons |
+| Pass 3 | Merge eligible studies from both paths | Count each included study once |
 
 ---
 

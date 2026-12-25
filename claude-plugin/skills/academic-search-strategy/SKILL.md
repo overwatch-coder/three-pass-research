@@ -67,7 +67,6 @@ When the user supplies citation details, DOIs, or BibTeX entries, format or conv
 
 ## Output Format (Default Full Strategy)
 
-```markdown
 # Academic Search Strategy: [Topic]
 
 - **Research Question:** [Question]
@@ -81,13 +80,13 @@ When the user supplies citation details, DOIs, or BibTeX entries, format or conv
 
 ## 2. Ready-to-Run Search Queries
 ### Primary Query
-```text
-...
-```
+
+[Write the complete Boolean query here.]
+
 ### Survey-Finder Query (Keshav Shortcut)
-```text
-...
-```
+
+[Write the complete Boolean query here.]
+
 ### Broader & Narrower Variants
 - **Broader:** `...`
 - **Narrower:** `...`
@@ -102,4 +101,3 @@ When the user supplies citation details, DOIs, or BibTeX entries, format or conv
 - **Exclusion criteria:** ...
 - **Execution order:** ...
 - **Next step:** Run Pass 1 (Five Cs) on the top 3–5 recent papers to triage before reading in depth.
-```

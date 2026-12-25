@@ -52,27 +52,25 @@ Before starting, check what the user has supplied:
 
 ### Pass 1 Output Format
 
-```markdown
-## Pass 1: Bird's-Eye View — [Paper Title]
-
-**Input coverage:** [Full text / Abstract + Intro only / etc.]
-**Structural map:** [Compact list of top-level section headings]
-
-### The Five Cs
-1. **Category:** ...
-2. **Context:** ...
-3. **Correctness:** ...
-4. **Contributions:**
-   - ...
-5. **Clarity:** ...
-
-### Notable References Spotted
-- [Key foundational or recognizable works from the bibliography, if visible]
-
-### Triage Recommendation
-**Verdict:** [Stop here / Save for later / Proceed to Pass 2]
-**Why:** [1–2 sentences tied to relevance, clarity, and assumption validity]
-```
+> ## Pass 1: Bird's-Eye View — [Paper Title]
+>
+> **Input coverage:** [Full text / Abstract + Intro only / etc.]
+> **Structural map:** [Compact list of top-level section headings]
+>
+> ### The Five Cs
+> 1. **Category:** ...
+> 2. **Context:** ...
+> 3. **Correctness:** ...
+> 4. **Contributions:**
+>    - ...
+> 5. **Clarity:** ...
+>
+> ### Notable References Spotted
+> - [Key foundational or recognizable works from the bibliography, if visible]
+>
+> ### Triage Recommendation
+> **Verdict:** [Stop here / Save for later / Proceed to Pass 2]
+> **Why:** [1–2 sentences tied to relevance, clarity, and assumption validity]
 
 End by asking if the user wants to stop here, export a note template, or proceed to **Pass 2**.
 
@@ -115,32 +113,30 @@ Apply critical thinking and explain method intuition throughout. Tie each critic
 
 For general understanding, label the response as Pass 2 and give the six-part explanation with relevant figure checks and uncertainties woven into it. For an explicit full Pass 2, include the remaining notes and decision below as well. Avoid repeating evidence.
 
-```markdown
-## Pass 2: Content & Evidence Grasp — [Paper Title]
-
-### Six-part explanation
-[Use the six sections above in order. Connect each numbered contribution to its method, intuition and evidence.]
-
-### Colleague Summary (Main Thrust + Evidence)
-[One clear paragraph explaining the problem, approach, and key empirical/analytical evidence.]
-
-### Visuals, Figures & Tables Audit
-| Visual | What It Shows | Rigor Check (Axes, Units, Baselines, Error Bars / Significance) | Concerns |
-|--------|---------------|-----------------------------------------------------------------|----------|
-| ...    | ...           | ...                                                             | ...      |
-
-### Margin Notes & Key Points
-- **[Section]:** [Key point / claim / question]
-- **Unfamiliar terms or acronyms to verify:** [List, if any]
-- **Deferred technical machinery (for Pass 3):** [Proofs, derivations, or implementation details skipped here]
-
-### Key Background References to Read Next
-1. [Citation from paper] — *Why read it:* [Background role]
-
-### Decision Gate (Keshav's Three Options)
-- **Recommendation:** [(a) Set aside / (b) Return after reading background material / (c) Proceed to Pass 3]
-- **Rationale:** [Why, considering comprehension blockers or whether the user is reviewing or building directly on this work]
-```
+> ## Pass 2: Content & Evidence Grasp — [Paper Title]
+>
+> ### Six-part explanation
+> [Use the six sections above in order. Connect each numbered contribution to its method, intuition and evidence.]
+>
+> ### Colleague Summary (Main Thrust + Evidence)
+> [One clear paragraph explaining the problem, approach, and key empirical/analytical evidence.]
+>
+> ### Visuals, Figures & Tables Audit
+> | Visual | What It Shows | Rigor Check (Axes, Units, Baselines, Error Bars / Significance) | Concerns |
+> |--------|---------------|-----------------------------------------------------------------|----------|
+> | ...    | ...           | ...                                                             | ...      |
+>
+> ### Margin Notes & Key Points
+> - **[Section]:** [Key point / claim / question]
+> - **Unfamiliar terms or acronyms to verify:** [List, if any]
+> - **Deferred technical machinery (for Pass 3):** [Proofs, derivations, or implementation details skipped here]
+>
+> ### Key Background References to Read Next
+> 1. [Citation from paper] — *Why read it:* [Background role]
+>
+> ### Decision Gate (Keshav's Three Options)
+> - **Recommendation:** [(a) Set aside / (b) Return after reading background material / (c) Proceed to Pass 3]
+> - **Rationale:** [Why, considering comprehension blockers or whether the user is reviewing or building directly on this work]
 
 End by asking if the user wants to stop here, inspect a specific figure/reference, or proceed to **Pass 3**.
 
@@ -164,40 +160,38 @@ End by asking if the user wants to stop here, inspect a specific figure/referenc
 
 Use the six questions to structure the comparison itself. Start from the supplied paper if the user jumps directly to Pass 3. Label any proposed experiments or predicted outcomes as hypothetical. Never imply that a virtual reconstruction reproduced the reported results.
 
-```markdown
-## Pass 3: Virtual Re-Implementation & Deep Critique — [Paper Title]
-
-### Reconstruct the paper in six parts
-| Component | How We Would Design It (Given Authors' Assumptions) | What the Authors Actually Did | Insight (True Innovation vs. Hidden Gap) |
-|-----------|-----------------------------------------------------|-------------------------------|------------------------------------------|
-| 1. Objective | Define a testable question and success criterion. | ... | ... |
-| 2. Prior work | Choose the closest relevant baseline or prior argument. | ... | ... |
-| 3. Research gap | Identify what prior work would have to leave unresolved. | ... | ... |
-| 4. Contributions | Isolate what is new in each numbered claim. | ... | ... |
-| 5. Methods | Rebuild each contribution and explain its design choices and assumptions. | ... | ... |
-| 6. Results | Predict what evidence would confirm or weaken each claim. | ... | ... |
-
-### Assumption & Claim Interrogation
-| Claim / Statement (Location) | Explicit or Implicit Assumption | Challenge / Failure Mode | Severity (High / Med / Low) |
-|------------------------------|---------------------------------|--------------------------|-----------------------------|
-| ... | ... | ... | ... |
-
-### Technical & Methodological Audit
-- **Analytical / Proof soundness:** ...
-- **Experimental / Empirical rigor & threats to validity:** ...
-- **Missing citations or unaddressed prior work:** ... *(only cite real, verified works or describe conceptual gaps)*
-
-### Reusable Techniques to Add to Your Repertoire
-- [Proof technique, ablation pattern, visual encoding, or presentation move]
-
-### Final Assessment & Future Work
-- **Core Strengths:**
-  - ...
-- **Core Weaknesses:**
-  - ...
-- **Concrete Future Work Ideas:**
-  - ...
-```
+> ## Pass 3: Virtual Re-Implementation & Deep Critique — [Paper Title]
+>
+> ### Reconstruct the paper in six parts
+> | Component | How We Would Design It (Given Authors' Assumptions) | What the Authors Actually Did | Insight (True Innovation vs. Hidden Gap) |
+> |-----------|-----------------------------------------------------|-------------------------------|------------------------------------------|
+> | 1. Objective | Define a testable question and success criterion. | ... | ... |
+> | 2. Prior work | Choose the closest relevant baseline or prior argument. | ... | ... |
+> | 3. Research gap | Identify what prior work would have to leave unresolved. | ... | ... |
+> | 4. Contributions | Isolate what is new in each numbered claim. | ... | ... |
+> | 5. Methods | Rebuild each contribution and explain its design choices and assumptions. | ... | ... |
+> | 6. Results | Predict what evidence would confirm or weaken each claim. | ... | ... |
+>
+> ### Assumption & Claim Interrogation
+> | Claim / Statement (Location) | Explicit or Implicit Assumption | Challenge / Failure Mode | Severity (High / Med / Low) |
+> |------------------------------|---------------------------------|--------------------------|-----------------------------|
+> | ... | ... | ... | ... |
+>
+> ### Technical & Methodological Audit
+> - **Analytical / Proof soundness:** ...
+> - **Experimental / Empirical rigor & threats to validity:** ...
+> - **Missing citations or unaddressed prior work:** ... *(only cite real, verified works or describe conceptual gaps)*
+>
+> ### Reusable Techniques to Add to Your Repertoire
+> - [Proof technique, ablation pattern, visual encoding, or presentation move]
+>
+> ### Final Assessment & Future Work
+> - **Core Strengths:**
+>   - ...
+> - **Core Weaknesses:**
+>   - ...
+> - **Concrete Future Work Ideas:**
+>   - ...
 
 ## Optional Extra Modes
 

@@ -1,6 +1,6 @@
 {
   "name": "three-pass-research",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Read papers with S. Keshav’s Three-Pass Method. Assess relevance in Pass 1, examine evidence in Pass 2 and reconstruct the work in Pass 3. Passes 2 and 3 use six questions about the objective, prior work, gap, contributions, methods and results. Includes academic search, literature surveys and PRISMA reviews.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
@@ -20,5 +20,6 @@
     "systematic-review",
     "picoc"
   ],
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "privacyPolicyUrl": "https://research-mcp.overwatchinc.me/privacy"
 }

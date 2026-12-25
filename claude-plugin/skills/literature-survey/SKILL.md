@@ -44,7 +44,7 @@ Determine which stage the user is in:
 
 If no adequate recent survey covers the user's question:
 
-1. **Find shared citations across bibliographies:** Identify references cited repeatedly across the seed papers—these are the **foundational / key papers**. Flag them to download and set aside.
+1. **Find shared citations across bibliographies:** Identify references cited repeatedly across the seed papers—these are the **foundational / key papers**. Mark them for follow-up reading.
 2. **Find repeated author names:** Identify authors who appear repeatedly across the seed papers and shared citations—these are the **key researchers** in the subfield.
 3. **Identify top venues:** Check where those key researchers have published recently (from the provided bibliographies or verified web search) to pinpoint the **top conferences and journals** for this field.
 

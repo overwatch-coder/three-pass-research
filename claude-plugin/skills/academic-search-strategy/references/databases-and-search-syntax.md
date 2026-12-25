@@ -46,7 +46,7 @@
 - `*` — Prefix truncation where supported (`optimiz*` matches optimize, optimization, optimizing — note: Google Scholar does not support `*` stem truncation)
 
 ### Platform-Specific Field Tags
-- **arXiv:** `ti:"exact title"`, `abs:keyword`, `au:surname`, `cat:cs.CL`
+- **arXiv:** `ti:"exact title"`, `abs:keyword`, `au:surname`, `cat:category`
 - **PubMed:** `term[tiab]` (title/abstract), `"term"[MeSH Terms]`, `Review[pt]`
 - **Scopus:** `TITLE-ABS-KEY("term1" AND "term2")`, `PUBYEAR > 2022`
 - **Google Scholar:** `intitle:"phrase"`, `author:"S Keshav"`, `source:"SIGCOMM"`
@@ -80,35 +80,31 @@ Use **PICOC** across Software Engineering, AI/ML, Systems, Robotics/Controls, El
 ## Citation Style Quick Reference
 
 ### APA 7th Edition
-```text
-Author, A. A., & Author, B. B. (Year). Title of article in sentence case. Journal Name, Volume(Issue), pages. [DOI URL]
-```
+
+> Author, A. A., & Author, B. B. (Year). Title of article in sentence case. Journal Name, Volume(Issue), pages. [verified DOI link]
 
 ### IEEE
-```text
-[1] A. Author and B. Author, "Title of article," Abbrev. Journal Name, vol. X, no. Y, pp. XX–YY, Month Year, doi: xxxxx.
-```
+
+> [1] A. Author and B. Author, "Title of article," Abbrev. Journal Name, vol. X, no. Y, pp. XX–YY, Month Year, doi: xxxxx.
 
 ### ACM
-```text
-First Author and Second Author. Year. Title of Paper. In Proceedings of Venue (ACRONYM 'YY), pages. [DOI URL]
-```
+
+> First Author and Second Author. Year. Title of Paper. In Proceedings of Venue (ACRONYM 'YY), pages. [verified DOI link]
 
 ### Chicago (Notes & Bibliography)
-```text
-Author Last, First. "Title of Article." Journal Name Volume, no. Issue (Year): pages. [DOI URL].
-```
+
+> Author Last, First. "Title of Article." Journal Name Volume, no. Issue (Year): pages. [verified DOI link].
 
 ### BibTeX
-```bibtex
-@article{keshav2007read,
-  author  = {Keshav, S.},
-  title   = {How to Read a Paper},
-  journal = {ACM SIGCOMM Computer Communication Review},
-  volume  = {37},
-  number  = {3},
-  pages   = {83--84},
-  year    = {2007},
-  doi     = {10.1145/1273445.1273458}
-}
-```
+For a journal article, use the article entry type and supply a citation key, author, title, journal, volume, issue number, page range, year and DOI. Keep the author's surname first.
+
+| Field | Example |
+| --- | --- |
+| Citation key | keshav2007read |
+| Author | Keshav, S. |
+| Title | How to Read a Paper |
+| Journal | ACM SIGCOMM Computer Communication Review |
+| Volume and issue | 37 (3) |
+| Pages | 83–84 |
+| Year | 2007 |
+| DOI | 10.1145/1273445.1273458 |
