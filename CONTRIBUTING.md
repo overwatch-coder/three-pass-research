@@ -67,6 +67,8 @@ For website changes, run `npm run cf:build` in `mcp-server/` and check the page 
 
 GitHub runs the build, offline tests, plugin validation and website build on every pull request. If you're new to the project, a maintainer may need to approve the first run.
 
+The project owner reviews every pull request. It can be merged once the owner approves it and all checks pass. If you push more changes after approval, it needs another review.
+
 Keep each pull request to one change. Explain what changed and why, list the checks you ran, and link any related issue. Include screenshots for website changes. The maintainer handles version numbers, releases and marketplace submissions.
 
 ## License for contributions
