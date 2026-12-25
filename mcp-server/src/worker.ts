@@ -1,3 +1,4 @@
+import { homepage, renderPage, setup } from "./site.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { createResearchMcpServer } from "./server.js";
 import { configureRuntimeEnv } from "./sources.js";
@@ -31,43 +32,7 @@ function withCors(res: Response): Response {
 }
 
 function htmlPage(title: string, body: string): Response {
-  const html = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${title} — Three-Pass Research</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 820px; margin: 48px auto; padding: 0 20px; line-height: 1.65; color: #0f172a; }
-    h1 { color: #1d4ed8; margin-bottom: 0.4rem; }
-    h2 { margin-top: 2rem; font-size: 1.2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3rem; }
-    h3 { margin-top: 1.4rem; font-size: 1rem; color: #1e3a8a; }
-    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.88em; }
-    pre code { background: transparent; color: inherit; padding: 0; }
-    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
-    th, td { text-align: left; padding: 8px 10px; border: 1px solid #e2e8f0; vertical-align: top; }
-    th { background: #f8fafc; font-weight: 600; }
-    nav { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.92rem; }
-    a { color: #1d4ed8; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
-</head>
-<body>
-  ${body}
-  <nav>
-    <a href="/">Home</a>
-    <a href="/docs">Documentation</a>
-    <a href="/support">Support</a>
-    <a href="/privacy">Privacy Policy</a>
-    <a href="/terms">Terms of Service</a>
-    <a href="/health">Health</a>
-    <a href="https://github.com/overwatch-coder/three-pass-research">GitHub</a>
-  </nav>
-</body>
-</html>`;
-  return new Response(html, {
-    status: 200,
+  return new Response(renderPage(title, body), {
     headers: { "Content-Type": "text/html; charset=utf-8", ...CORS_HEADERS },
   });
 }
@@ -170,30 +135,15 @@ export default {
     }
 
     if (url.pathname === "/" && request.method === "GET") {
-      return htmlPage(
-        "Three-Pass Research MCP",
-        `<h1>Three-Pass Research</h1>
-        <p>Remote Model Context Protocol (MCP) server for structured academic paper reading (S. Keshav's Three-Pass Method), Keshav literature surveys, PRISMA 2020 systematic reviews, and cross-domain Engineering PICOC/PICO/SPIDER academic search.</p>
-        <h2>MCP Endpoint</h2>
-        <p><code>POST https://research-mcp.overwatchinc.me/mcp</code> (Streamable HTTP, no authentication required)</p>
-        <h2>Available Tools</h2>
-        <ul>
-          <li><code>search_academic_papers</code> — OpenAlex, arXiv, Crossref, PubMed, and Semantic Scholar search with PRISMA hit counts</li>
-          <li><code>get_paper_details</code> — Verified metadata, arXiv HTML Pass-1 structure, and reference samples</li>
-          <li><code>analyze_citation_network</code> — Shared citations, repeated researchers, top venues, and candidate surveys</li>
-          <li><code>verify_and_format_citations</code> — Verified BibTeX, APA 7, IEEE, ACM, and Chicago citations</li>
-          <li><code>render_prisma_diagram</code> — PRISMA 2020 arithmetic audit, vector SVG, and Mermaid flowchart</li>
-        </ul>`
-      );
+      return htmlPage("Three-Pass Research", homepage);
     }
 
     if (url.pathname === "/docs" && request.method === "GET") {
       return htmlPage(
         "Documentation",
-        `<h1>Three-Pass Research Documentation</h1>
-        <p>Complete reference for the <strong>Three-Pass Research</strong> Model Context Protocol (MCP) server and bundled research skills for Claude, ChatGPT, and Codex.</p>
-
-        <h2>1. Connection Details</h2>
+        `<h1>Documentation</h1>
+        ${setup}
+        <h2>1. MCP connection details</h2>
         <table>
           <tr><th>Endpoint</th><td><code>https://research-mcp.overwatchinc.me/mcp</code></td></tr>
           <tr><th>Transport</th><td>Streamable HTTP (stateless JSON-RPC 2.0 over <code>POST /mcp</code>)</td></tr>
@@ -203,7 +153,7 @@ export default {
           <tr><th>Source Code</th><td><a href="https://github.com/overwatch-coder/three-pass-research">github.com/overwatch-coder/three-pass-research</a> (MIT License)</td></tr>
         </table>
 
-        <h2>2. MCP Tools Reference (5 Read-Only Tools)</h2>
+        <h2>2. MCP tool reference</h2>
         <table>
           <thead>
             <tr><th>Tool</th><th>Key Parameters</th><th>Purpose &amp; Upstream Sources</th></tr>
@@ -237,27 +187,21 @@ export default {
           </tbody>
         </table>
 
-        <h2>3. Bundled Research Skills</h2>
+        <h2>3. Bundled research skills</h2>
         <ul>
-          <li><strong><code>three-pass-paper-reading</code></strong> — Pass 1 (Five Cs triage), Pass 2 (content &amp; visual/statistical rigor audit with margin notes), and Pass 3 (virtual re-implementation &amp; assumption interrogation) from S. Keshav's <em>How to Read a Paper</em> (ACM SIGCOMM CCR, 2007).</li>
+          <li><strong><code>three-pass-paper-reading</code></strong> — S. Keshav’s Three-Pass Method, with the Five Cs in Pass 1 and six questions for examining evidence in Pass 2 and reconstructing the work in Pass 3.</li>
           <li><strong><code>literature-survey</code></strong> — Keshav's three-step literature survey workflow (seed Pass 1 &amp; survey shortcut, citation/author/venue triangulation, top-venue scan &amp; Pass-2 synthesis).</li>
           <li><strong><code>prisma-systematic-review</code></strong> — PRISMA 2020 and PRISMA-ScR systematic review workflow with arithmetic-reconciled flow diagrams, engineering threats-to-validity / clinical risk-of-bias appraisal rubrics, and 27-item checklist audits.</li>
           <li><strong><code>academic-search-strategy</code></strong> — Boolean, cross-domain Engineering/CS PICOC, clinical PICO, SPIDER, and PEO query construction, database selection, citation chaining, and citation formatting.</li>
         </ul>
 
-        <h2>4. Example Prompts</h2>
+        <h2>4. Example prompts</h2>
         <pre><code>1. Look up DOI 10.1145/1273445.1273458 with get_paper_details, run Pass 1 (Five Cs triage), and format its BibTeX and IEEE citation.
 2. Search Crossref and Semantic Scholar for model predictive control for quadrotor UAVs under wind disturbances and show the PRISMA search log.
 3. Run Keshav Step 2 citation network analysis across arXiv:1706.03762 and arXiv:1810.04805.
 4. Render a PRISMA 2020 flow diagram for 420 database records, 90 duplicates removed, 260 excluded at screening, 5 not retrieved, and full-text exclusions of 30 wrong baseline and 15 simulation-only.</code></pre>
 
-        <h2>5. Connecting to Claude &amp; ChatGPT</h2>
-        <ul>
-          <li><strong>Claude Web / Desktop:</strong> Go to <strong>Plugins → Add → Add custom connector</strong> and enter <code>https://research-mcp.overwatchinc.me/mcp</code> (no authentication required), or install the full 4-skill bundle from the Claude Plugin Directory / GitHub Releases.</li>
-          <li><strong>ChatGPT / Codex:</strong> Install <strong>Three-Pass Research</strong> from the ChatGPT Plugins Directory or add <code>https://research-mcp.overwatchinc.me/mcp</code> under <strong>Plugins → Add custom MCP server</strong>.</li>
-        </ul>
-
-        <h2>6. Security, Privacy &amp; Data Handling</h2>
+        <h2>5. Security, privacy and data handling</h2>
         <p>This service is stateless, runs on Cloudflare Workers, requires no user credentials, sets no cookies, and retains zero user prompts or conversation history. Only the query strings or paper identifiers you explicitly submit are forwarded to public scholarly APIs (OpenAlex, arXiv, Crossref, PubMed, Semantic Scholar). Full details are in our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.</p>`
       );
     }
@@ -269,7 +213,7 @@ export default {
         <p><strong>Effective date:</strong> December 2026</p>
         <p>Three-Pass Research MCP is a stateless research utility. It does not require user accounts, does not set cookies, and does not store personal data or chat transcripts.</p>
         <h2>Data Handling</h2>
-        <p>Search queries, paper identifiers (DOIs, arXiv IDs, PMIDs), and PRISMA flow counts submitted to <code>/mcp</code> are forwarded only as needed to public scholarly indexes (OpenAlex, arXiv, Crossref, PubMed, Semantic Scholar) to fulfill your request, and results are returned directly to your client.</p>
+        <p>Search queries and paper identifiers (DOIs, arXiv IDs, PMIDs) submitted to <code>/mcp</code> are forwarded only as needed to public scholarly indexes (OpenAlex, arXiv, Crossref, PubMed, Semantic Scholar) to fulfill your request, and results are returned directly to your client. The server processes PRISMA counts without sending them to scholarly indexes.</p>
         <h2>Contact</h2>
         <p>Questions about privacy: <a href="mailto:overwatchcoder@gmail.com">overwatchcoder@gmail.com</a>.</p>`
       );

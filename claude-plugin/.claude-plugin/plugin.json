@@ -1,7 +1,7 @@
 {
   "name": "three-pass-research",
-  "version": "1.0.5",
-  "description": "Read, triage, critique, and survey academic papers using S. Keshav's Three-Pass Method, Keshav's three-step literature survey workflow, PRISMA 2020 systematic reviews with SVG and Mermaid flow diagrams, and cross-domain Engineering PICOC/PICO/SPIDER academic search backed by OpenAlex, arXiv, Crossref, PubMed, and Semantic Scholar.",
+  "version": "1.0.6",
+  "description": "Read papers with S. Keshav’s Three-Pass Method. Assess relevance in Pass 1, examine evidence in Pass 2 and reconstruct the work in Pass 3. Passes 2 and 3 use six questions about the objective, prior work, gap, contributions, methods and results. Includes academic search, literature surveys and PRISMA reviews.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Three-Pass Research",

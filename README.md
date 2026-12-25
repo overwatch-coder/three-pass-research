@@ -1,16 +1,39 @@
-# Three-Pass Research Plugin (ChatGPT, Codex & Claude + Dual-Mode MCP)
+# Three-Pass Research
 
-A portable AI research plugin built around **S. Keshav's Three-Pass Method** (*How to Read a Paper*, ACM SIGCOMM CCR, Vol. 37, No. 3, July 2007), paired with **PRISMA 2020 systematic reviews**, **cross-domain Engineering PICOC/PICO/SPIDER search strategies**, and a **dual-transport MCP server** (local `stdio` + remote `streamable-http`) backed by **OpenAlex, arXiv, Crossref, and PubMed**—plus a built-in **PRISMA 2020 SVG & Mermaid diagram renderer**.
+A research plugin for ChatGPT, Claude and Codex. [Open in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1948ab2028819190db9c5405c3e7c8) · [Get it for Claude](https://research-mcp.overwatchinc.me/docs#claude) · [See a worked example](https://research-mcp.overwatchinc.me/#walkthrough) · [Documentation](https://research-mcp.overwatchinc.me/docs)
 
-Works across **ChatGPT Plugins**, **Codex**, **Claude Code**, and **Claude Desktop** from a single shared codebase.
+Read a paper using **S. Keshav’s Three-Pass Method**. Start with a quick decision about relevance, then go as deep as your goal requires. You can stop after any pass.
 
----
+## Choose a reading pass
+
+| Pass | What you do | Example request |
+| --- | --- | --- |
+| **1. Triage** | Scan the paper and assess the Five Cs — category, context, correctness, contributions and clarity. | “Is this paper relevant to my research question?” |
+| **2. Understand the evidence** | Connect each claim to its method, read figures and tables, and identify what the results support. | “Walk me through the paper and explain why the authors chose each method.” |
+| **3. Reconstruct and critique** | Rebuild the argument or experiment on paper, challenge assumptions and identify what you would need to reproduce it. | “Run Pass 3 and show me where a replication could fail.” |
+
+Attach a paper and ask **“Help me understand this paper.”** The plugin uses Pass 1 for orientation and Pass 2 for the explanation. Ask for Pass 3 when you want a deeper critique.
+
+## Six questions for Passes 2 and 3
+
+Pass 2 answers these questions using the paper’s evidence. Pass 3 revisits them to test the authors’ choices against your own reconstruction.
+
+| Part | What you learn |
+| --- | --- |
+| **1. Objective** | What question do the authors ask, and why does it matter? |
+| **2. Prior work** | Which approaches and findings do the authors build on? |
+| **3. Research gap** | What do they say is missing? How well do the cited studies support that claim? |
+| **4. Contributions** | What does the paper claim to add? Each contribution gets a number so you can follow it through the analysis. |
+| **5. Methods** | How did the authors achieve each contribution? Why might the method work, and what assumptions does it depend on? |
+| **6. Results** | What does the evidence support? How large are the gains, and where might the conclusions break down? |
+
+The walkthrough explains the intuition behind the methods, distinguishes the authors’ reasoning from the reader’s inferences, and points to evidence in the paper. With only an abstract or excerpt, it flags what still needs the full text.
 
 ## Included Skills (`skills/`)
 
 | Skill | Trigger / Use Case | Key Artifacts |
 |---|---|---|
-| **`three-pass-paper-reading`** | Triage, read, audit visuals, critique, or peer-review a paper using Pass 1 (Five Cs), Pass 2 (content & visual audit), and Pass 3 (virtual re-implementation) | `references/keshav-three-pass-guide.md`, `assets/three-pass-notes-template.md` |
+| **`three-pass-paper-reading`** | Apply the Three-Pass Method, with a six-part walkthrough in Passes 2 and 3 | `references/keshav-three-pass-guide.md`, `assets/three-pass-notes-template.md` |
 | **`literature-survey`** | Run Keshav's 3-step literature survey loop (seed Pass 1 & survey shortcut → shared citations/key authors/top venues → recent proceedings & Pass-2 synthesis) | `references/keshav-literature-survey.md`, `assets/literature-survey-template.md` |
 | **`prisma-systematic-review`** | Run formal **PRISMA 2020** (or PRISMA-ScR) systematic reviews integrated with Three-Pass screening, publication-grade PRISMA SVG + Mermaid diagrams, threats-to-validity/RoB appraisal, and 27-item checklist audits | `references/prisma-2020-checklist.md`, `assets/prisma-flow-and-log-template.md` |
 | **`academic-search-strategy`** | Build Boolean and cross-domain **Engineering PICOC**, Clinical PICO, SPIDER, and PEO search queries; query live databases; chain citations; format references | `references/databases-and-search-syntax.md` |
@@ -89,11 +112,11 @@ npm install
 cf deploy --secrets-file .env
 ```
 
-This deploys the Worker to `https://research-mcp.overwatchinc.me` with:
+The Worker renders the website from `mcp-server/src/site.ts` and serves its styles, scripts, icons and fonts from `mcp-server/public/`. The deployment includes these routes at `https://research-mcp.overwatchinc.me`.
 - `POST https://research-mcp.overwatchinc.me/mcp` — Streamable HTTP MCP endpoint
 - `GET https://research-mcp.overwatchinc.me/health` — JSON health & key-config check
 - `GET https://research-mcp.overwatchinc.me/.well-known/openai-apps-challenge` — OpenAI domain verification endpoint
-- `/`, `/support`, `/privacy`, `/terms` — Public listing URLs referenced in `plugin.json`
+- `/`, `/docs`, `/support`, `/privacy`, `/terms` — Public listing URLs referenced in `plugin.json`
 
 *(Alternative Node/Docker hosting is also included via `mcp-server/Dockerfile` and `mcp-server/render.yaml`.)*
 

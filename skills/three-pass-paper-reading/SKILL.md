@@ -1,6 +1,6 @@
 ---
 name: three-pass-paper-reading
-description: Explain, triage, or critique academic papers using S. Keshav's Three-Pass Method. Use when a user shares a paper, PDF, abstract, or preprint link, wants to understand a paper's objective, research gap, methods, or results, or requests a specific pass or the Five Cs.
+description: Read, triage or critique academic papers using S. Keshav's Three-Pass Method. Use the Five Cs in Pass 1 and a six-part analysis in Passes 2 and 3. Use for papers, PDFs, abstracts, preprints, peer review or requests for a specific reading pass.
 ---
 
 # Three-Pass Paper Reading (S. Keshav Method)
@@ -14,7 +14,7 @@ Consult [references/keshav-three-pass-guide.md](./references/keshav-three-pass-g
 1. **Explicit user instructions win.** If the user asks to jump directly to Pass 2, Pass 3, a specific section, or only the Five Cs, honor that request immediately without forcing earlier passes.
 2. **Never fabricate paper content.** Do not invent section headings, figure labels, error bars, benchmark numbers, assumptions, citations, or DOIs that are absent from the provided paper or verified retrieved sources.
 3. **Be transparent about partial inputs.** If the user provides only a title, abstract, or excerpt, complete what is verifiable and explicitly flag which parts of the pass require the full text or figures.
-4. **Stop at the requested depth.** For an explicit pass, finish that pass and use its decision gate where applicable. For general understanding, deliver the six-part explanation in one response and defer Pass 3 unless the user wants a deep technical critique.
+4. **Stop at the requested depth.** For an explicit pass, finish that pass and use its decision gate where applicable. For general understanding, use Pass 1 for orientation and give the Pass 2 explanation in one response. Defer Pass 3 unless requested or needed for critique. Keep Pass 1 limited to triage. If the user asks for a six-part explanation without specifying a pass, use the Pass 2 walkthrough.
 
 ## Input Check & MCP Tools
 
@@ -26,25 +26,12 @@ When the `three-pass-research` MCP tools are connected:
 
 Before starting, check what the user has supplied:
 
-- **Full paper (PDF, Markdown, or pasted text):** Default to the six-part explanation below, using Pass 1 to orient and Pass 2 to read the methods and evidence. Follow any requested pass or narrower scope.
+- **Full paper (PDF, Markdown, or pasted text):** Use Pass 1 to orient and Pass 2 to explain the methods and evidence through the six questions below. Follow any requested pass or narrower scope.
 - **Abstract or excerpt only:** Use the same structure for a general explanation, marking what the material cannot establish. For explicit triage, run a scoped Pass 1.
-- **Link, DOI, arXiv ID, or paper title only:** Call `get_paper_details` (or web search if MCP is unavailable). Default to Pass 1 for a bare lookup. For a request to understand the paper, use `mode="full"` and the six-part structure. State what was accessible and ask for the PDF if missing text or figures prevent the requested analysis.
+- **Link, DOI, arXiv ID, or paper title only:** Call `get_paper_details` (or web search if MCP is unavailable). Default to Pass 1 for a bare lookup. For a request to understand the paper, use `mode="full"` and the Pass 2 walkthrough. For an explicit Pass 3 request, use the reconstruction format. State what was accessible and ask for the PDF if missing text or figures prevent the requested analysis.
 - **No paper supplied yet:** Ask one concise question requesting the paper (PDF, pasted text, DOI/arXiv ID, or abstract) and optionally their reading purpose (quick triage, background understanding, building on the method, or peer review).
 
 ---
-
-## Explain the Paper
-
-Use these sections in order for a general walkthrough. Point to sections, equations, figures, or tables that the reader can inspect when available. State which material you reviewed and flag any section that the available material cannot support.
-
-1. **Objective of the paper.** State the question the authors set out to answer and why it matters.
-2. **Existing work stated in the paper.** Explain the approaches or findings the authors cite and how they frame the problem. Attribute that framing to the paper.
-3. **Research gap identified.** Describe the specific limitation or unanswered question the authors claim. Assess whether the prior work they discuss supports that claim and flag what would require checking the wider literature.
-4. **Contributions.** List the authors' claimed contributions and number them so the reader can follow each one through the methods and results.
-5. **How they did each contribution.** For each numbered contribution, explain what the authors actually did and why the method might work in plain language. Distinguish the authors' stated rationale from your own inference. Highlight assumptions, trade-offs, or plausible alternatives that affect the interpretation.
-6. **Results interpreted.** Connect each contribution to the evidence that evaluates it. For empirical work, explain what the metrics mean, how large any gains are relative to relevant baselines, and what uncertainty or failure cases were reported. For theoretical work, explain what the proof establishes under its assumptions. Distinguish the authors' interpretation from your assessment of what the evidence supports and where it may fail to generalize.
-
-Apply critical thinking and explain method intuition throughout. Tie each criticism to a claim, assumption, or source of evidence and explain why it matters. Avoid repeating the same point across sections.
 
 ## Pass 1: Bird's-Eye View (5–10 Minutes — Triage)
 
@@ -111,10 +98,28 @@ End by asking if the user wants to stop here, export a note template, or proceed
 4. **Mark unread background references:** List the 3–6 most important cited works that explain the paper's prerequisites, baselines, or theoretical foundations.
 5. **Write the Colleague Summary:** A tight 1-paragraph summary of the main thrust and supporting evidence.
 
+### Six questions for Passes 2 and 3
+
+In Pass 2, use these six sections to explain the paper. In Pass 3, revisit the same questions through reconstruction and critique. Keep contribution numbers consistent across passes. If prior notes are available, focus on what the reconstruction adds or changes. Point to sections, equations, figures, or tables that the reader can inspect when available. State which material you reviewed and flag any section that the available material cannot support.
+
+1. **Objective of the paper.** State the question the authors set out to answer and why it matters.
+2. **Existing work stated in the paper.** Explain the approaches or findings the authors cite and how they frame the problem. Attribute that framing to the paper.
+3. **Research gap identified.** Describe the specific limitation or unanswered question the authors claim. Assess whether the prior work they discuss supports that claim and flag what would require checking the wider literature.
+4. **Contributions.** List the authors' claimed contributions and number them so the reader can follow each one through the methods and results.
+5. **How they did each contribution.** For each numbered contribution, explain what the authors actually did and why the method might work in plain language. Distinguish the authors' stated rationale from your own inference. Highlight assumptions, trade-offs, or plausible alternatives that affect the interpretation.
+6. **Results interpreted.** Connect each contribution to the evidence that evaluates it. For empirical work, explain what the metrics mean, how large any gains are relative to relevant baselines, and what uncertainty or failure cases were reported. For theoretical work, explain what the proof establishes under its assumptions. Distinguish the authors' interpretation from your assessment of what the evidence supports and where it may fail to generalize.
+
+Apply critical thinking and explain method intuition throughout. Tie each criticism to a claim, assumption, or source of evidence and explain why it matters. Avoid repeating the same point across sections.
+
 ### Pass 2 Output Format
+
+For general understanding, label the response as Pass 2 and give the six-part explanation with relevant figure checks and uncertainties woven into it. For an explicit full Pass 2, include the remaining notes and decision below as well. Avoid repeating evidence.
 
 ```markdown
 ## Pass 2: Content & Evidence Grasp — [Paper Title]
+
+### Six-part explanation
+[Use the six sections above in order. Connect each numbered contribution to its method, intuition and evidence.]
 
 ### Colleague Summary (Main Thrust + Evidence)
 [One clear paragraph explaining the problem, approach, and key empirical/analytical evidence.]
@@ -157,30 +162,35 @@ End by asking if the user wants to stop here, inspect a specific figure/referenc
 
 ### Pass 3 Output Format
 
+Use the six questions to structure the comparison itself. Start from the supplied paper if the user jumps directly to Pass 3. Label any proposed experiments or predicted outcomes as hypothetical. Never imply that a virtual reconstruction reproduced the reported results.
+
 ```markdown
 ## Pass 3: Virtual Re-Implementation & Deep Critique — [Paper Title]
 
-### 1. Virtual Re-Implementation vs. Actual Paper
+### Reconstruct the paper in six parts
 | Component | How We Would Design It (Given Authors' Assumptions) | What the Authors Actually Did | Insight (True Innovation vs. Hidden Gap) |
 |-----------|-----------------------------------------------------|-------------------------------|------------------------------------------|
-| Problem framing | ... | ... | ... |
-| Method / Architecture / Proof | ... | ... | ... |
-| Evaluation / Data presentation | ... | ... | ... |
+| 1. Objective | Define a testable question and success criterion. | ... | ... |
+| 2. Prior work | Choose the closest relevant baseline or prior argument. | ... | ... |
+| 3. Research gap | Identify what prior work would have to leave unresolved. | ... | ... |
+| 4. Contributions | Isolate what is new in each numbered claim. | ... | ... |
+| 5. Methods | Rebuild each contribution and explain its design choices and assumptions. | ... | ... |
+| 6. Results | Predict what evidence would confirm or weaken each claim. | ... | ... |
 
-### 2. Assumption & Claim Interrogation
+### Assumption & Claim Interrogation
 | Claim / Statement (Location) | Explicit or Implicit Assumption | Challenge / Failure Mode | Severity (High / Med / Low) |
 |------------------------------|---------------------------------|--------------------------|-----------------------------|
 | ... | ... | ... | ... |
 
-### 3. Technical & Methodological Audit
+### Technical & Methodological Audit
 - **Analytical / Proof soundness:** ...
 - **Experimental / Empirical rigor & threats to validity:** ...
 - **Missing citations or unaddressed prior work:** ... *(only cite real, verified works or describe conceptual gaps)*
 
-### 4. Reusable Techniques to Add to Your Repertoire
+### Reusable Techniques to Add to Your Repertoire
 - [Proof technique, ablation pattern, visual encoding, or presentation move]
 
-### 5. Final Assessment & Future Work
+### Final Assessment & Future Work
 - **Core Strengths:**
   - ...
 - **Core Weaknesses:**

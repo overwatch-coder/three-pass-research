@@ -34,7 +34,7 @@
 
 ## Pass 2: Content & Evidence (Up to 1 hr)
 
-### Paper Explanation
+### Six-part explanation
 
 Record the section, figure, or table behind each point when available. Mark gaps in the material you reviewed.
 
@@ -67,6 +67,19 @@ Record the section, figure, or table behind each point when available. Mark gaps
 ---
 
 ## Pass 3: Virtual Re-Implementation (1–5 hrs)
+
+### Revisit the six questions
+
+Compare your reconstruction with the paper. Keep the same contribution numbers and record where your understanding changed. Distinguish predicted outcomes from observed results.
+
+| Part | What to test | My reconstruction | Authors’ approach and remaining questions |
+| --- | --- | --- | --- |
+| Objective | What would count as success? | | |
+| Prior work | Which baseline or argument should I compare against? | | |
+| Research gap | What would weaken the case for this gap? | | |
+| Contributions | What is new in each claim? | | |
+| Methods | How would I rebuild each contribution? Which assumptions matter? | | |
+| Results | What outcomes would support or contradict the claims? | | |
 
 ### Virtual vs. Actual Comparison
 - **How I would have solved/presented it:**

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "three-pass-research",
-  "version": "1.0.4",
-  "description": "Structured academic paper reading, Keshav literature surveys, PRISMA 2020 systematic reviews, and cross-domain search strategies.",
+  "version": "1.0.6",
+  "description": "Read papers with S. Keshav’s Three-Pass Method. Assess relevance in Pass 1, examine evidence in Pass 2 and reconstruct the work in Pass 3. Passes 2 and 3 use six questions about the objective, prior work, gap, contributions, methods and results. Includes academic search, literature surveys and PRISMA reviews.",
   "author": {
     "name": "Three-Pass Research",
     "url": "https://github.com/overwatch-coder"
@@ -27,11 +27,11 @@
       "interface": {
         "displayName": "Three-Pass Research",
         "shortDescription": "Three-pass paper reading",
-        "longDescription": "Read, triage, critique, and survey academic papers using S. Keshav's Three-Pass Method alongside PRISMA 2020 systematic reviews. Supports Pass 1 Five Cs triage, Pass 2 visual and evidence audits with margin notes, Pass 3 virtual re-implementation and assumption checks, Keshav's three-step literature survey workflow, PRISMA 2020 screening logs and SVG/Mermaid flow diagrams, and cross-domain PICOC, PICO, and SPIDER search strategies across engineering, computer science, health, and social sciences. Connects to public scholarly APIs (OpenAlex, arXiv, Crossref, PubMed, Semantic Scholar) for bibliographic lookup; full-text reading of paywalled papers requires user-supplied PDFs or text.",
+        "longDescription": "Read a paper using S. Keshav’s Three-Pass Method. Use the Five Cs in Pass 1 to decide whether to read further. In Pass 2, trace the evidence through six parts — objective, prior work, research gap, contributions, methods and results. See why each method might work and what the figures and tables support. In Pass 3, revisit those six parts as you reconstruct the approach, challenge assumptions and identify missing details. Search OpenAlex, arXiv, Crossref, PubMed and Semantic Scholar, trace citations, and build PRISMA 2020 screening logs and flow diagrams. For paywalled papers, provide the PDF or text you have access to.",
         "developerName": "Three-Pass Research",
         "category": "Education & Research",
         "capabilities": [
-          "Three-pass paper reading (Pass 1, Pass 2, Pass 3)",
+          "Three-Pass Method with six-part analysis in Passes 2 and 3",
           "Five Cs triage and stop/continue recommendations",
           "Keshav three-step literature survey workflow",
           "PRISMA 2020 systematic reviews and flow diagrams",
@@ -42,7 +42,7 @@
         "privacyPolicyURL": "https://research-mcp.overwatchinc.me/privacy",
         "termsOfServiceURL": "https://research-mcp.overwatchinc.me/terms",
         "defaultPrompt": [
-          "Run Pass 1 (Five Cs triage) on this paper and tell me whether to read further.",
+          "Use the Three-Pass Method. Start with the Five Cs and tell me whether this paper is worth a closer read.",
           "Set up a PRISMA 2020 systematic review protocol with Engineering PICOC for my topic.",
           "Guide me through a Keshav three-step literature survey on my research topic."
         ],
